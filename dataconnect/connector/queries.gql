@@ -1,0 +1,129 @@
+# Projects
+query ListProjects @auth(level: USER) {
+  projects(where: {user: {uid: {eq: "auth.uid"}}}, orderBy: [{updatedAt: DESC}]) {
+    id
+    name
+    customerName
+    createdAt
+    updatedAt
+    settings {
+      openCellYield
+      openCellCostPerSet
+      closedCellYield
+      closedCellCostPerSet
+      currencySymbol
+    }
+    sections_on_project {
+      id
+      name
+      type
+      foamType
+      length
+      width
+      height
+      depth
+      pitch
+      isCorrugatedMetal
+    }
+  }
+}
+
+query GetProject($id: UUID!) @auth(level: USER) {
+  project(id: $id) {
+    id
+    name
+    customerName
+    createdAt
+    updatedAt
+    settings {
+      openCellYield
+      openCellCostPerSet
+      closedCellYield
+      closedCellCostPerSet
+      currencySymbol
+    }
+    sections_on_project {
+      id
+      name
+      type
+      foamType
+      length
+      width
+      height
+      depth
+      pitch
+      isCorrugatedMetal
+    }
+  }
+}
+
+mutation CreateProject(
+  $name: String!, 
+  $customerName: String!, 
+  $settings: ProjectSettingsdInput!
+) @auth(level: USER) {
+  project_insert(data: {
+    user: {uid: "auth.uid"},
+    name: $name,
+    customerName: $customerName,
+    settings: {
+      data: $settings
+    }
+  })
+}
+
+mutation DeleteProject($id: UUID!) @auth(level: USER) {
+  project_delete(id: $id)
+}
+
+# Sections
+mutation AddSection(
+  $projectId: UUID!, 
+  $name: String!, 
+  $type: String!, 
+  $foamType: String!,
+  $length: Float!,
+  $width: Float!,
+  $height: Float!,
+  $depth: Float!,
+  $pitch: Float!,
+  $isCorrugatedMetal: Boolean!
+) @auth(level: USER) {
+  section_insert(data: {
+    project: {id: $projectId},
+    name: $name,
+    type: $type,
+    foamType: $foamType,
+    length: $length,
+    width: $width,
+    height: $height,
+    depth: $depth,
+    pitch: $pitch,
+    isCorrugatedMetal: $isCorrugatedMetal
+  })
+}
+
+mutation DeleteSection($id: UUID!) @auth(level: USER) {
+  section_delete(id: $id)
+}
+
+# Settings Update (Implicitly updates the one linked to project)
+mutation UpdateProjectSettings(
+  $projectId: UUID!,
+  $openCellYield: Float!,
+  $openCellCostPerSet: Float!,
+  $closedCellYield: Float!,
+  $closedCellCostPerSet: Float!,
+  $currencySymbol: String!
+) @auth(level: USER) {
+  projectSettings_update(
+    key: {project: {id: $projectId}}, 
+    data: {
+      openCellYield: $openCellYield,
+      openCellCostPerSet: $openCellCostPerSet,
+      closedCellYield: $closedCellYield,
+      closedCellCostPerSet: $closedCellCostPerSet,
+      currencySymbol: $currencySymbol
+    }
+  )
+}

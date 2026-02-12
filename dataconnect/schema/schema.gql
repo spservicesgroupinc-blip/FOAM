@@ -1,0 +1,43 @@
+# User table is implicit in Auth but can be extended here if needed
+type User @table {
+  uid: String! @unique
+  email: String
+  displayName: String
+}
+
+type Project @table {
+  id: UUID! @default(expr: "uuidV4()")
+  user: User!
+  name: String!
+  customerName: String!
+  createdAt: Timestamp! @default(expr: "request.time")
+  updatedAt: Timestamp! @default(expr: "request.time")
+  # Settings are embedded in the project in the current app, but normalization is better for SQL.
+  # However, to keep it simple and match the type exacty, we might want a one-to-one relation.
+  # Let's use a separate table for Settings as it was in the types, but link it 1:1.
+  settings: ProjectSettings
+}
+
+type ProjectSettings @table {
+  project: Project! @unique # One-to-one with Project
+  openCellYield: Float!
+  openCellCostPerSet: Float!
+  closedCellYield: Float!
+  closedCellCostPerSet: Float!
+  currencySymbol: String!
+}
+
+type Section @table {
+  project: Project!
+  name: String!
+  type: String! # SectionType enum
+  foamType: String! # FoamType enum
+  length: Float!
+  width: Float!
+  height: Float!
+  depth: Float!
+  pitch: Float!
+  isCorrugatedMetal: Boolean!
+  # Calculated fields like areaSqFt and volumeBdFt are usually not stored but calculated on client/query.
+  # We will omit them from the DB schema to avoid redundancy.
+}

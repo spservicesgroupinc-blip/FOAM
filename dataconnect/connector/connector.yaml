@@ -1,0 +1,6 @@
+connectorId: "foam-19e72-connector"
+generate:
+  javascriptSdk:
+    outputDir: "../../src/dataconnect-generated"
+    package: "@dataconnect/generated"
+    packageJsonDir: "../../"

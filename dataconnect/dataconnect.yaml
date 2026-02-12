@@ -1,0 +1,13 @@
+specVersion: "v1"
+serviceId: "foam-19e72-service"
+location: "us-east4"
+schema:
+  source: "./schema"
+  datasource:
+    postgresql:
+      database: "foam-19e72-database"
+      cloudSql:
+        instanceId: "foam-19e72-instance"
+        # schemaValidation: "STRICT"     # STRICT mode makes Postgres schema match Data Connect exactly.
+        # schemaValidation: "COMPATIBLE" # COMPATIBLE mode makes Postgres schema compatible with Data Connect.
+connectorDirs: ["./connector"]

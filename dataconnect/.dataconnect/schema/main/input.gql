@@ -1,0 +1,1536 @@
+"""
+✨ `Project_KeyOutput` returns the primary key fields of table type `Project`.
+
+It has the same format as `Project_Key`, but is only used as mutation return value.
+"""
+scalar Project_KeyOutput
+"""
+✨ `ProjectSettings_KeyOutput` returns the primary key fields of table type `ProjectSettings`.
+
+It has the same format as `ProjectSettings_Key`, but is only used as mutation return value.
+"""
+scalar ProjectSettings_KeyOutput
+"""
+✨ `Section_KeyOutput` returns the primary key fields of table type `Section`.
+
+It has the same format as `Section_Key`, but is only used as mutation return value.
+"""
+scalar Section_KeyOutput
+"""
+✨ `User_KeyOutput` returns the primary key fields of table type `User`.
+
+It has the same format as `User_Key`, but is only used as mutation return value.
+"""
+scalar User_KeyOutput
+"""
+✨ Generated data input type for table 'Project'. It includes all necessary fields for creating or upserting rows into table.
+"""
+input Project_Data {
+  """
+  ✨ Generated from Field `Project`.`id` of type `UUID!`
+  """
+  id: UUID
+  """
+  ✨ `_expr` server value variant of `id` (✨ Generated from Field `Project`.`id` of type `UUID!`)
+  """
+  id_expr: UUID_Expr
+  """
+  ✨ Generated from Field `Project`.`settingsId` of type `UUID`
+  """
+  settingsId: UUID
+  """
+  ✨ `_expr` server value variant of `settingsId` (✨ Generated from Field `Project`.`settingsId` of type `UUID`)
+  """
+  settingsId_expr: UUID_Expr
+  """
+  ✨ Generated from Field `Project`.`userId` of type `UUID!`
+  """
+  userId: UUID
+  """
+  ✨ `_expr` server value variant of `userId` (✨ Generated from Field `Project`.`userId` of type `UUID!`)
+  """
+  userId_expr: UUID_Expr
+  """
+  ✨ Generated from Field `Project`.`settings` of type `ProjectSettings`
+  """
+  settings: ProjectSettings_Key
+  """
+  ✨ Generated from Field `Project`.`user` of type `User!`
+  """
+  user: User_Key
+  """
+  ✨ Generated from Field `Project`.`createdAt` of type `Timestamp!`
+  """
+  createdAt: Timestamp
+  """
+  ✨ `_expr` server value variant of `createdAt` (✨ Generated from Field `Project`.`createdAt` of type `Timestamp!`)
+  """
+  createdAt_expr: Timestamp_Expr
+  """
+  ✨ `_time` server value variant of `createdAt` (✨ Generated from Field `Project`.`createdAt` of type `Timestamp!`)
+  """
+  createdAt_time: Timestamp_Relative
+  """
+  ✨ `_update` server value variant of `createdAt` (✨ Generated from Field `Project`.`createdAt` of type `Timestamp!`)
+  """
+  createdAt_update: [Timestamp_Update!]
+  """
+  ✨ Generated from Field `Project`.`customerName` of type `String!`
+  """
+  customerName: String
+  """
+  ✨ `_expr` server value variant of `customerName` (✨ Generated from Field `Project`.`customerName` of type `String!`)
+  """
+  customerName_expr: String_Expr
+  """
+  ✨ Generated from Field `Project`.`name` of type `String!`
+  """
+  name: String
+  """
+  ✨ `_expr` server value variant of `name` (✨ Generated from Field `Project`.`name` of type `String!`)
+  """
+  name_expr: String_Expr
+  """
+  ✨ Generated from Field `Project`.`updatedAt` of type `Timestamp!`
+  """
+  updatedAt: Timestamp
+  """
+  ✨ `_expr` server value variant of `updatedAt` (✨ Generated from Field `Project`.`updatedAt` of type `Timestamp!`)
+  """
+  updatedAt_expr: Timestamp_Expr
+  """
+  ✨ `_time` server value variant of `updatedAt` (✨ Generated from Field `Project`.`updatedAt` of type `Timestamp!`)
+  """
+  updatedAt_time: Timestamp_Relative
+  """
+  ✨ `_update` server value variant of `updatedAt` (✨ Generated from Field `Project`.`updatedAt` of type `Timestamp!`)
+  """
+  updatedAt_update: [Timestamp_Update!]
+}
+"""
+✨ Generated filter input type for table 'Project'. This input allows filtering objects using various conditions. Use `_or`, `_and`, and `_not` to compose complex filters.
+"""
+input Project_Filter {
+  """
+  Apply multiple filter conditions using `AND` logic.
+  """
+  _and: [Project_Filter!]
+  """
+  Negate the result of the provided filter condition.
+  """
+  _not: Project_Filter
+  """
+  Apply multiple filter conditions using `OR` logic.
+  """
+  _or: [Project_Filter!]
+  """
+  ✨ Generated from Field `Project`.`id` of type `UUID!`
+  """
+  id: UUID_Filter
+  """
+  ✨ Generated from Field `Project`.`settingsId` of type `UUID`
+  """
+  settingsId: UUID_Filter
+  """
+  ✨ Generated from Field `Project`.`userId` of type `UUID!`
+  """
+  userId: UUID_Filter
+  """
+  ✨ Generated from Field `Project`.`settings` of type `ProjectSettings`
+  """
+  settings: ProjectSettings_Filter
+  """
+  ✨ Generated from Field `Project`.`user` of type `User!`
+  """
+  user: User_Filter
+  """
+  ✨ Generated from Field `Project`.`createdAt` of type `Timestamp!`
+  """
+  createdAt: Timestamp_Filter
+  """
+  ✨ Generated from Field `Project`.`customerName` of type `String!`
+  """
+  customerName: String_Filter
+  """
+  ✨ Generated from Field `Project`.`name` of type `String!`
+  """
+  name: String_Filter
+  """
+  ✨ Generated from Field `Project`.`updatedAt` of type `Timestamp!`
+  """
+  updatedAt: Timestamp_Filter
+  """
+  ✨ Generated from Field `Project`.`sections_on_project` of type `[Section!]!`
+  """
+  sections_on_project: Section_ListFilter
+  """
+  ✨ Generated from Field `Project`.`projectSettings_on_project` of type `ProjectSettings`
+  """
+  projectSettings_on_project: ProjectSettings_Filter
+}
+"""
+✨ Generated first-row input type for table 'Project'. This input selects the first row matching the filter criteria, ordered according to the specified conditions.
+"""
+input Project_FirstRow {
+  """
+  Order the result by the specified fields.
+  """
+  orderBy: [Project_Order!]
+  """
+  Filters rows based on the specified conditions.
+  """
+  where: Project_Filter
+}
+"""
+✨ Generated having input type for table 'Project'. This input allows you to filter groups during aggregate queries using various conditions. Use `_or`, `_and`, and `_not` to compose complex filters.
+"""
+input Project_Having {
+  """
+  Apply multiple Having conditions using `AND` logic.
+  """
+  _and: [Project_Having!]
+  """
+  Whether to apply DISTINCT to the aggregate function.
+  """
+  _distinct: Boolean
+  """
+  Negate the result of the provided Having condition.
+  """
+  _not: Project_Having
+  """
+  Apply multiple Having conditions using `OR` logic.
+  """
+  _or: [Project_Having!]
+  """
+  ✨ Generated from Field `Project`.`_count` of type `Int!`
+  """
+  _count: Int_Filter
+  """
+  ✨ Generated from Field `Project`.`createdAt_count` of type `Int!`
+  """
+  createdAt_count: Int_Filter
+  """
+  ✨ Generated from Field `Project`.`customerName_count` of type `Int!`
+  """
+  customerName_count: Int_Filter
+  """
+  ✨ Generated from Field `Project`.`id_count` of type `Int!`
+  """
+  id_count: Int_Filter
+  """
+  ✨ Generated from Field `Project`.`name_count` of type `Int!`
+  """
+  name_count: Int_Filter
+  """
+  ✨ Generated from Field `Project`.`settingsId_count` of type `Int!`
+  """
+  settingsId_count: Int_Filter
+  """
+  ✨ Generated from Field `Project`.`updatedAt_count` of type `Int!`
+  """
+  updatedAt_count: Int_Filter
+  """
+  ✨ Generated from Field `Project`.`userId_count` of type `Int!`
+  """
+  userId_count: Int_Filter
+  """
+  ✨ Generated from Field `Project`.`createdAt_min` of type `Timestamp`
+  """
+  createdAt_min: Timestamp_Filter
+  """
+  ✨ Generated from Field `Project`.`updatedAt_min` of type `Timestamp`
+  """
+  updatedAt_min: Timestamp_Filter
+  """
+  ✨ Generated from Field `Project`.`createdAt_max` of type `Timestamp`
+  """
+  createdAt_max: Timestamp_Filter
+  """
+  ✨ Generated from Field `Project`.`updatedAt_max` of type `Timestamp`
+  """
+  updatedAt_max: Timestamp_Filter
+}
+"""
+✨ Generated key input type for table 'Project'. It represents the primary key fields used to uniquely identify a row in the table.
+"""
+input Project_Key {
+  """
+  ✨ Generated from Field `Project`.`id` of type `UUID!`
+  """
+  id: UUID
+  """
+  ✨ `_expr` server value variant of `id` (✨ Generated from Field `Project`.`id` of type `UUID!`)
+  """
+  id_expr: UUID_Expr
+}
+"""
+✨ Generated list filter input type for table 'Project'. This input applies filtering logic based on the count or existence of related objects that matches certain criteria.
+"""
+input Project_ListFilter {
+  """
+  The desired number of objects that match the condition (defaults to at least one).
+  """
+  count: Int_Filter = {gt:0}
+  """
+  Condition of the related objects to filter for.
+  """
+  exist: Project_Filter
+}
+"""
+✨ Generated order input type for table 'Project'. This input defines the sorting order of rows in query results based on one or more fields.
+"""
+input Project_Order {
+  """
+  ✨ Generated from Field `Project`.`id` of type `UUID!`
+  """
+  id: OrderDirection
+  """
+  ✨ Generated from Field `Project`.`settingsId` of type `UUID`
+  """
+  settingsId: OrderDirection
+  """
+  ✨ Generated from Field `Project`.`userId` of type `UUID!`
+  """
+  userId: OrderDirection
+  """
+  ✨ Generated from Field `Project`.`settings` of type `ProjectSettings`
+  """
+  settings: ProjectSettings_Order
+  """
+  ✨ Generated from Field `Project`.`user` of type `User!`
+  """
+  user: User_Order
+  """
+  ✨ Generated from Field `Project`.`createdAt` of type `Timestamp!`
+  """
+  createdAt: OrderDirection
+  """
+  ✨ Generated from Field `Project`.`customerName` of type `String!`
+  """
+  customerName: OrderDirection
+  """
+  ✨ Generated from Field `Project`.`name` of type `String!`
+  """
+  name: OrderDirection
+  """
+  ✨ Generated from Field `Project`.`updatedAt` of type `Timestamp!`
+  """
+  updatedAt: OrderDirection
+  """
+  ✨ Generated from Field `Project`.`_count` of type `Int!`
+  """
+  _count: OrderDirection
+  """
+  ✨ Generated from Field `Project`.`createdAt_count` of type `Int!`
+  """
+  createdAt_count: OrderDirection
+  """
+  ✨ Generated from Field `Project`.`customerName_count` of type `Int!`
+  """
+  customerName_count: OrderDirection
+  """
+  ✨ Generated from Field `Project`.`id_count` of type `Int!`
+  """
+  id_count: OrderDirection
+  """
+  ✨ Generated from Field `Project`.`name_count` of type `Int!`
+  """
+  name_count: OrderDirection
+  """
+  ✨ Generated from Field `Project`.`settingsId_count` of type `Int!`
+  """
+  settingsId_count: OrderDirection
+  """
+  ✨ Generated from Field `Project`.`updatedAt_count` of type `Int!`
+  """
+  updatedAt_count: OrderDirection
+  """
+  ✨ Generated from Field `Project`.`userId_count` of type `Int!`
+  """
+  userId_count: OrderDirection
+  """
+  ✨ Generated from Field `Project`.`createdAt_min` of type `Timestamp`
+  """
+  createdAt_min: OrderDirection
+  """
+  ✨ Generated from Field `Project`.`updatedAt_min` of type `Timestamp`
+  """
+  updatedAt_min: OrderDirection
+  """
+  ✨ Generated from Field `Project`.`createdAt_max` of type `Timestamp`
+  """
+  createdAt_max: OrderDirection
+  """
+  ✨ Generated from Field `Project`.`updatedAt_max` of type `Timestamp`
+  """
+  updatedAt_max: OrderDirection
+}
+"""
+✨ Generated data input type for table 'ProjectSettings'. It includes all necessary fields for creating or upserting rows into table.
+"""
+input ProjectSettings_Data {
+  """
+  ✨ Generated from Field `ProjectSettings`.`id` of type `UUID!`
+  """
+  id: UUID
+  """
+  ✨ `_expr` server value variant of `id` (✨ Generated from Field `ProjectSettings`.`id` of type `UUID!`)
+  """
+  id_expr: UUID_Expr
+  """
+  ✨ Generated from Field `ProjectSettings`.`projectId` of type `UUID!`
+  """
+  projectId: UUID
+  """
+  ✨ `_expr` server value variant of `projectId` (✨ Generated from Field `ProjectSettings`.`projectId` of type `UUID!`)
+  """
+  projectId_expr: UUID_Expr
+  """
+  ✨ Generated from Field `ProjectSettings`.`project` of type `Project!`
+  """
+  project: Project_Key
+  """
+  ✨ Generated from Field `ProjectSettings`.`closedCellCostPerSet` of type `Float!`
+  """
+  closedCellCostPerSet: Float
+  """
+  ✨ `_expr` server value variant of `closedCellCostPerSet` (✨ Generated from Field `ProjectSettings`.`closedCellCostPerSet` of type `Float!`)
+  """
+  closedCellCostPerSet_expr: Float_Expr
+  """
+  ✨ `_update` server value variant of `closedCellCostPerSet` (✨ Generated from Field `ProjectSettings`.`closedCellCostPerSet` of type `Float!`)
+  """
+  closedCellCostPerSet_update: [Float_Update!]
+  """
+  ✨ Generated from Field `ProjectSettings`.`closedCellYield` of type `Float!`
+  """
+  closedCellYield: Float
+  """
+  ✨ `_expr` server value variant of `closedCellYield` (✨ Generated from Field `ProjectSettings`.`closedCellYield` of type `Float!`)
+  """
+  closedCellYield_expr: Float_Expr
+  """
+  ✨ `_update` server value variant of `closedCellYield` (✨ Generated from Field `ProjectSettings`.`closedCellYield` of type `Float!`)
+  """
+  closedCellYield_update: [Float_Update!]
+  """
+  ✨ Generated from Field `ProjectSettings`.`currencySymbol` of type `String!`
+  """
+  currencySymbol: String
+  """
+  ✨ `_expr` server value variant of `currencySymbol` (✨ Generated from Field `ProjectSettings`.`currencySymbol` of type `String!`)
+  """
+  currencySymbol_expr: String_Expr
+  """
+  ✨ Generated from Field `ProjectSettings`.`openCellCostPerSet` of type `Float!`
+  """
+  openCellCostPerSet: Float
+  """
+  ✨ `_expr` server value variant of `openCellCostPerSet` (✨ Generated from Field `ProjectSettings`.`openCellCostPerSet` of type `Float!`)
+  """
+  openCellCostPerSet_expr: Float_Expr
+  """
+  ✨ `_update` server value variant of `openCellCostPerSet` (✨ Generated from Field `ProjectSettings`.`openCellCostPerSet` of type `Float!`)
+  """
+  openCellCostPerSet_update: [Float_Update!]
+  """
+  ✨ Generated from Field `ProjectSettings`.`openCellYield` of type `Float!`
+  """
+  openCellYield: Float
+  """
+  ✨ `_expr` server value variant of `openCellYield` (✨ Generated from Field `ProjectSettings`.`openCellYield` of type `Float!`)
+  """
+  openCellYield_expr: Float_Expr
+  """
+  ✨ `_update` server value variant of `openCellYield` (✨ Generated from Field `ProjectSettings`.`openCellYield` of type `Float!`)
+  """
+  openCellYield_update: [Float_Update!]
+}
+"""
+✨ Generated filter input type for table 'ProjectSettings'. This input allows filtering objects using various conditions. Use `_or`, `_and`, and `_not` to compose complex filters.
+"""
+input ProjectSettings_Filter {
+  """
+  Apply multiple filter conditions using `AND` logic.
+  """
+  _and: [ProjectSettings_Filter!]
+  """
+  Negate the result of the provided filter condition.
+  """
+  _not: ProjectSettings_Filter
+  """
+  Apply multiple filter conditions using `OR` logic.
+  """
+  _or: [ProjectSettings_Filter!]
+  """
+  ✨ Generated from Field `ProjectSettings`.`id` of type `UUID!`
+  """
+  id: UUID_Filter
+  """
+  ✨ Generated from Field `ProjectSettings`.`projectId` of type `UUID!`
+  """
+  projectId: UUID_Filter
+  """
+  ✨ Generated from Field `ProjectSettings`.`project` of type `Project!`
+  """
+  project: Project_Filter
+  """
+  ✨ Generated from Field `ProjectSettings`.`closedCellCostPerSet` of type `Float!`
+  """
+  closedCellCostPerSet: Float_Filter
+  """
+  ✨ Generated from Field `ProjectSettings`.`closedCellYield` of type `Float!`
+  """
+  closedCellYield: Float_Filter
+  """
+  ✨ Generated from Field `ProjectSettings`.`currencySymbol` of type `String!`
+  """
+  currencySymbol: String_Filter
+  """
+  ✨ Generated from Field `ProjectSettings`.`openCellCostPerSet` of type `Float!`
+  """
+  openCellCostPerSet: Float_Filter
+  """
+  ✨ Generated from Field `ProjectSettings`.`openCellYield` of type `Float!`
+  """
+  openCellYield: Float_Filter
+  """
+  ✨ Generated from Field `ProjectSettings`.`projects_on_settings` of type `[Project!]!`
+  """
+  projects_on_settings: Project_ListFilter
+}
+"""
+✨ Generated first-row input type for table 'ProjectSettings'. This input selects the first row matching the filter criteria, ordered according to the specified conditions.
+"""
+input ProjectSettings_FirstRow {
+  """
+  Order the result by the specified fields.
+  """
+  orderBy: [ProjectSettings_Order!]
+  """
+  Filters rows based on the specified conditions.
+  """
+  where: ProjectSettings_Filter
+}
+"""
+✨ Generated having input type for table 'ProjectSettings'. This input allows you to filter groups during aggregate queries using various conditions. Use `_or`, `_and`, and `_not` to compose complex filters.
+"""
+input ProjectSettings_Having {
+  """
+  Apply multiple Having conditions using `AND` logic.
+  """
+  _and: [ProjectSettings_Having!]
+  """
+  Whether to apply DISTINCT to the aggregate function.
+  """
+  _distinct: Boolean
+  """
+  Negate the result of the provided Having condition.
+  """
+  _not: ProjectSettings_Having
+  """
+  Apply multiple Having conditions using `OR` logic.
+  """
+  _or: [ProjectSettings_Having!]
+  """
+  ✨ Generated from Field `ProjectSettings`.`_count` of type `Int!`
+  """
+  _count: Int_Filter
+  """
+  ✨ Generated from Field `ProjectSettings`.`closedCellCostPerSet_count` of type `Int!`
+  """
+  closedCellCostPerSet_count: Int_Filter
+  """
+  ✨ Generated from Field `ProjectSettings`.`closedCellYield_count` of type `Int!`
+  """
+  closedCellYield_count: Int_Filter
+  """
+  ✨ Generated from Field `ProjectSettings`.`currencySymbol_count` of type `Int!`
+  """
+  currencySymbol_count: Int_Filter
+  """
+  ✨ Generated from Field `ProjectSettings`.`id_count` of type `Int!`
+  """
+  id_count: Int_Filter
+  """
+  ✨ Generated from Field `ProjectSettings`.`openCellCostPerSet_count` of type `Int!`
+  """
+  openCellCostPerSet_count: Int_Filter
+  """
+  ✨ Generated from Field `ProjectSettings`.`openCellYield_count` of type `Int!`
+  """
+  openCellYield_count: Int_Filter
+  """
+  ✨ Generated from Field `ProjectSettings`.`projectId_count` of type `Int!`
+  """
+  projectId_count: Int_Filter
+  """
+  ✨ Generated from Field `ProjectSettings`.`closedCellCostPerSet_sum` of type `Float`
+  """
+  closedCellCostPerSet_sum: Float_Filter
+  """
+  ✨ Generated from Field `ProjectSettings`.`closedCellYield_sum` of type `Float`
+  """
+  closedCellYield_sum: Float_Filter
+  """
+  ✨ Generated from Field `ProjectSettings`.`openCellCostPerSet_sum` of type `Float`
+  """
+  openCellCostPerSet_sum: Float_Filter
+  """
+  ✨ Generated from Field `ProjectSettings`.`openCellYield_sum` of type `Float`
+  """
+  openCellYield_sum: Float_Filter
+  """
+  ✨ Generated from Field `ProjectSettings`.`closedCellCostPerSet_avg` of type `Float`
+  """
+  closedCellCostPerSet_avg: Float_Filter
+  """
+  ✨ Generated from Field `ProjectSettings`.`closedCellYield_avg` of type `Float`
+  """
+  closedCellYield_avg: Float_Filter
+  """
+  ✨ Generated from Field `ProjectSettings`.`openCellCostPerSet_avg` of type `Float`
+  """
+  openCellCostPerSet_avg: Float_Filter
+  """
+  ✨ Generated from Field `ProjectSettings`.`openCellYield_avg` of type `Float`
+  """
+  openCellYield_avg: Float_Filter
+  """
+  ✨ Generated from Field `ProjectSettings`.`closedCellCostPerSet_min` of type `Float`
+  """
+  closedCellCostPerSet_min: Float_Filter
+  """
+  ✨ Generated from Field `ProjectSettings`.`closedCellYield_min` of type `Float`
+  """
+  closedCellYield_min: Float_Filter
+  """
+  ✨ Generated from Field `ProjectSettings`.`openCellCostPerSet_min` of type `Float`
+  """
+  openCellCostPerSet_min: Float_Filter
+  """
+  ✨ Generated from Field `ProjectSettings`.`openCellYield_min` of type `Float`
+  """
+  openCellYield_min: Float_Filter
+  """
+  ✨ Generated from Field `ProjectSettings`.`closedCellCostPerSet_max` of type `Float`
+  """
+  closedCellCostPerSet_max: Float_Filter
+  """
+  ✨ Generated from Field `ProjectSettings`.`closedCellYield_max` of type `Float`
+  """
+  closedCellYield_max: Float_Filter
+  """
+  ✨ Generated from Field `ProjectSettings`.`openCellCostPerSet_max` of type `Float`
+  """
+  openCellCostPerSet_max: Float_Filter
+  """
+  ✨ Generated from Field `ProjectSettings`.`openCellYield_max` of type `Float`
+  """
+  openCellYield_max: Float_Filter
+}
+"""
+✨ Generated key input type for table 'ProjectSettings'. It represents the primary key fields used to uniquely identify a row in the table.
+"""
+input ProjectSettings_Key {
+  """
+  ✨ Generated from Field `ProjectSettings`.`id` of type `UUID!`
+  """
+  id: UUID
+  """
+  ✨ `_expr` server value variant of `id` (✨ Generated from Field `ProjectSettings`.`id` of type `UUID!`)
+  """
+  id_expr: UUID_Expr
+}
+"""
+✨ Generated list filter input type for table 'ProjectSettings'. This input applies filtering logic based on the count or existence of related objects that matches certain criteria.
+"""
+input ProjectSettings_ListFilter {
+  """
+  The desired number of objects that match the condition (defaults to at least one).
+  """
+  count: Int_Filter = {gt:0}
+  """
+  Condition of the related objects to filter for.
+  """
+  exist: ProjectSettings_Filter
+}
+"""
+✨ Generated order input type for table 'ProjectSettings'. This input defines the sorting order of rows in query results based on one or more fields.
+"""
+input ProjectSettings_Order {
+  """
+  ✨ Generated from Field `ProjectSettings`.`id` of type `UUID!`
+  """
+  id: OrderDirection
+  """
+  ✨ Generated from Field `ProjectSettings`.`projectId` of type `UUID!`
+  """
+  projectId: OrderDirection
+  """
+  ✨ Generated from Field `ProjectSettings`.`project` of type `Project!`
+  """
+  project: Project_Order
+  """
+  ✨ Generated from Field `ProjectSettings`.`closedCellCostPerSet` of type `Float!`
+  """
+  closedCellCostPerSet: OrderDirection
+  """
+  ✨ Generated from Field `ProjectSettings`.`closedCellYield` of type `Float!`
+  """
+  closedCellYield: OrderDirection
+  """
+  ✨ Generated from Field `ProjectSettings`.`currencySymbol` of type `String!`
+  """
+  currencySymbol: OrderDirection
+  """
+  ✨ Generated from Field `ProjectSettings`.`openCellCostPerSet` of type `Float!`
+  """
+  openCellCostPerSet: OrderDirection
+  """
+  ✨ Generated from Field `ProjectSettings`.`openCellYield` of type `Float!`
+  """
+  openCellYield: OrderDirection
+  """
+  ✨ Generated from Field `ProjectSettings`.`_count` of type `Int!`
+  """
+  _count: OrderDirection
+  """
+  ✨ Generated from Field `ProjectSettings`.`closedCellCostPerSet_count` of type `Int!`
+  """
+  closedCellCostPerSet_count: OrderDirection
+  """
+  ✨ Generated from Field `ProjectSettings`.`closedCellYield_count` of type `Int!`
+  """
+  closedCellYield_count: OrderDirection
+  """
+  ✨ Generated from Field `ProjectSettings`.`currencySymbol_count` of type `Int!`
+  """
+  currencySymbol_count: OrderDirection
+  """
+  ✨ Generated from Field `ProjectSettings`.`id_count` of type `Int!`
+  """
+  id_count: OrderDirection
+  """
+  ✨ Generated from Field `ProjectSettings`.`openCellCostPerSet_count` of type `Int!`
+  """
+  openCellCostPerSet_count: OrderDirection
+  """
+  ✨ Generated from Field `ProjectSettings`.`openCellYield_count` of type `Int!`
+  """
+  openCellYield_count: OrderDirection
+  """
+  ✨ Generated from Field `ProjectSettings`.`projectId_count` of type `Int!`
+  """
+  projectId_count: OrderDirection
+  """
+  ✨ Generated from Field `ProjectSettings`.`closedCellCostPerSet_sum` of type `Float`
+  """
+  closedCellCostPerSet_sum: OrderDirection
+  """
+  ✨ Generated from Field `ProjectSettings`.`closedCellYield_sum` of type `Float`
+  """
+  closedCellYield_sum: OrderDirection
+  """
+  ✨ Generated from Field `ProjectSettings`.`openCellCostPerSet_sum` of type `Float`
+  """
+  openCellCostPerSet_sum: OrderDirection
+  """
+  ✨ Generated from Field `ProjectSettings`.`openCellYield_sum` of type `Float`
+  """
+  openCellYield_sum: OrderDirection
+  """
+  ✨ Generated from Field `ProjectSettings`.`closedCellCostPerSet_avg` of type `Float`
+  """
+  closedCellCostPerSet_avg: OrderDirection
+  """
+  ✨ Generated from Field `ProjectSettings`.`closedCellYield_avg` of type `Float`
+  """
+  closedCellYield_avg: OrderDirection
+  """
+  ✨ Generated from Field `ProjectSettings`.`openCellCostPerSet_avg` of type `Float`
+  """
+  openCellCostPerSet_avg: OrderDirection
+  """
+  ✨ Generated from Field `ProjectSettings`.`openCellYield_avg` of type `Float`
+  """
+  openCellYield_avg: OrderDirection
+  """
+  ✨ Generated from Field `ProjectSettings`.`closedCellCostPerSet_min` of type `Float`
+  """
+  closedCellCostPerSet_min: OrderDirection
+  """
+  ✨ Generated from Field `ProjectSettings`.`closedCellYield_min` of type `Float`
+  """
+  closedCellYield_min: OrderDirection
+  """
+  ✨ Generated from Field `ProjectSettings`.`openCellCostPerSet_min` of type `Float`
+  """
+  openCellCostPerSet_min: OrderDirection
+  """
+  ✨ Generated from Field `ProjectSettings`.`openCellYield_min` of type `Float`
+  """
+  openCellYield_min: OrderDirection
+  """
+  ✨ Generated from Field `ProjectSettings`.`closedCellCostPerSet_max` of type `Float`
+  """
+  closedCellCostPerSet_max: OrderDirection
+  """
+  ✨ Generated from Field `ProjectSettings`.`closedCellYield_max` of type `Float`
+  """
+  closedCellYield_max: OrderDirection
+  """
+  ✨ Generated from Field `ProjectSettings`.`openCellCostPerSet_max` of type `Float`
+  """
+  openCellCostPerSet_max: OrderDirection
+  """
+  ✨ Generated from Field `ProjectSettings`.`openCellYield_max` of type `Float`
+  """
+  openCellYield_max: OrderDirection
+}
+"""
+✨ Generated data input type for table 'Section'. It includes all necessary fields for creating or upserting rows into table.
+"""
+input Section_Data {
+  """
+  ✨ Generated from Field `Section`.`id` of type `UUID!`
+  """
+  id: UUID
+  """
+  ✨ `_expr` server value variant of `id` (✨ Generated from Field `Section`.`id` of type `UUID!`)
+  """
+  id_expr: UUID_Expr
+  """
+  ✨ Generated from Field `Section`.`projectId` of type `UUID!`
+  """
+  projectId: UUID
+  """
+  ✨ `_expr` server value variant of `projectId` (✨ Generated from Field `Section`.`projectId` of type `UUID!`)
+  """
+  projectId_expr: UUID_Expr
+  """
+  ✨ Generated from Field `Section`.`project` of type `Project!`
+  """
+  project: Project_Key
+  """
+  ✨ Generated from Field `Section`.`depth` of type `Float!`
+  """
+  depth: Float
+  """
+  ✨ `_expr` server value variant of `depth` (✨ Generated from Field `Section`.`depth` of type `Float!`)
+  """
+  depth_expr: Float_Expr
+  """
+  ✨ `_update` server value variant of `depth` (✨ Generated from Field `Section`.`depth` of type `Float!`)
+  """
+  depth_update: [Float_Update!]
+  """
+  ✨ Generated from Field `Section`.`foamType` of type `String!`
+  """
+  foamType: String
+  """
+  ✨ `_expr` server value variant of `foamType` (✨ Generated from Field `Section`.`foamType` of type `String!`)
+  """
+  foamType_expr: String_Expr
+  """
+  ✨ Generated from Field `Section`.`height` of type `Float!`
+  """
+  height: Float
+  """
+  ✨ `_expr` server value variant of `height` (✨ Generated from Field `Section`.`height` of type `Float!`)
+  """
+  height_expr: Float_Expr
+  """
+  ✨ `_update` server value variant of `height` (✨ Generated from Field `Section`.`height` of type `Float!`)
+  """
+  height_update: [Float_Update!]
+  """
+  ✨ Generated from Field `Section`.`isCorrugatedMetal` of type `Boolean!`
+  """
+  isCorrugatedMetal: Boolean
+  """
+  ✨ `_expr` server value variant of `isCorrugatedMetal` (✨ Generated from Field `Section`.`isCorrugatedMetal` of type `Boolean!`)
+  """
+  isCorrugatedMetal_expr: Boolean_Expr
+  """
+  ✨ Generated from Field `Section`.`length` of type `Float!`
+  """
+  length: Float
+  """
+  ✨ `_expr` server value variant of `length` (✨ Generated from Field `Section`.`length` of type `Float!`)
+  """
+  length_expr: Float_Expr
+  """
+  ✨ `_update` server value variant of `length` (✨ Generated from Field `Section`.`length` of type `Float!`)
+  """
+  length_update: [Float_Update!]
+  """
+  ✨ Generated from Field `Section`.`name` of type `String!`
+  """
+  name: String
+  """
+  ✨ `_expr` server value variant of `name` (✨ Generated from Field `Section`.`name` of type `String!`)
+  """
+  name_expr: String_Expr
+  """
+  ✨ Generated from Field `Section`.`pitch` of type `Float!`
+  """
+  pitch: Float
+  """
+  ✨ `_expr` server value variant of `pitch` (✨ Generated from Field `Section`.`pitch` of type `Float!`)
+  """
+  pitch_expr: Float_Expr
+  """
+  ✨ `_update` server value variant of `pitch` (✨ Generated from Field `Section`.`pitch` of type `Float!`)
+  """
+  pitch_update: [Float_Update!]
+  """
+  ✨ Generated from Field `Section`.`type` of type `String!`
+  """
+  type: String
+  """
+  ✨ `_expr` server value variant of `type` (✨ Generated from Field `Section`.`type` of type `String!`)
+  """
+  type_expr: String_Expr
+  """
+  ✨ Generated from Field `Section`.`width` of type `Float!`
+  """
+  width: Float
+  """
+  ✨ `_expr` server value variant of `width` (✨ Generated from Field `Section`.`width` of type `Float!`)
+  """
+  width_expr: Float_Expr
+  """
+  ✨ `_update` server value variant of `width` (✨ Generated from Field `Section`.`width` of type `Float!`)
+  """
+  width_update: [Float_Update!]
+}
+"""
+✨ Generated filter input type for table 'Section'. This input allows filtering objects using various conditions. Use `_or`, `_and`, and `_not` to compose complex filters.
+"""
+input Section_Filter {
+  """
+  Apply multiple filter conditions using `AND` logic.
+  """
+  _and: [Section_Filter!]
+  """
+  Negate the result of the provided filter condition.
+  """
+  _not: Section_Filter
+  """
+  Apply multiple filter conditions using `OR` logic.
+  """
+  _or: [Section_Filter!]
+  """
+  ✨ Generated from Field `Section`.`id` of type `UUID!`
+  """
+  id: UUID_Filter
+  """
+  ✨ Generated from Field `Section`.`projectId` of type `UUID!`
+  """
+  projectId: UUID_Filter
+  """
+  ✨ Generated from Field `Section`.`project` of type `Project!`
+  """
+  project: Project_Filter
+  """
+  ✨ Generated from Field `Section`.`depth` of type `Float!`
+  """
+  depth: Float_Filter
+  """
+  ✨ Generated from Field `Section`.`foamType` of type `String!`
+  """
+  foamType: String_Filter
+  """
+  ✨ Generated from Field `Section`.`height` of type `Float!`
+  """
+  height: Float_Filter
+  """
+  ✨ Generated from Field `Section`.`isCorrugatedMetal` of type `Boolean!`
+  """
+  isCorrugatedMetal: Boolean_Filter
+  """
+  ✨ Generated from Field `Section`.`length` of type `Float!`
+  """
+  length: Float_Filter
+  """
+  ✨ Generated from Field `Section`.`name` of type `String!`
+  """
+  name: String_Filter
+  """
+  ✨ Generated from Field `Section`.`pitch` of type `Float!`
+  """
+  pitch: Float_Filter
+  """
+  ✨ Generated from Field `Section`.`type` of type `String!`
+  """
+  type: String_Filter
+  """
+  ✨ Generated from Field `Section`.`width` of type `Float!`
+  """
+  width: Float_Filter
+}
+"""
+✨ Generated first-row input type for table 'Section'. This input selects the first row matching the filter criteria, ordered according to the specified conditions.
+"""
+input Section_FirstRow {
+  """
+  Order the result by the specified fields.
+  """
+  orderBy: [Section_Order!]
+  """
+  Filters rows based on the specified conditions.
+  """
+  where: Section_Filter
+}
+"""
+✨ Generated having input type for table 'Section'. This input allows you to filter groups during aggregate queries using various conditions. Use `_or`, `_and`, and `_not` to compose complex filters.
+"""
+input Section_Having {
+  """
+  Apply multiple Having conditions using `AND` logic.
+  """
+  _and: [Section_Having!]
+  """
+  Whether to apply DISTINCT to the aggregate function.
+  """
+  _distinct: Boolean
+  """
+  Negate the result of the provided Having condition.
+  """
+  _not: Section_Having
+  """
+  Apply multiple Having conditions using `OR` logic.
+  """
+  _or: [Section_Having!]
+  """
+  ✨ Generated from Field `Section`.`_count` of type `Int!`
+  """
+  _count: Int_Filter
+  """
+  ✨ Generated from Field `Section`.`depth_count` of type `Int!`
+  """
+  depth_count: Int_Filter
+  """
+  ✨ Generated from Field `Section`.`foamType_count` of type `Int!`
+  """
+  foamType_count: Int_Filter
+  """
+  ✨ Generated from Field `Section`.`height_count` of type `Int!`
+  """
+  height_count: Int_Filter
+  """
+  ✨ Generated from Field `Section`.`id_count` of type `Int!`
+  """
+  id_count: Int_Filter
+  """
+  ✨ Generated from Field `Section`.`isCorrugatedMetal_count` of type `Int!`
+  """
+  isCorrugatedMetal_count: Int_Filter
+  """
+  ✨ Generated from Field `Section`.`length_count` of type `Int!`
+  """
+  length_count: Int_Filter
+  """
+  ✨ Generated from Field `Section`.`name_count` of type `Int!`
+  """
+  name_count: Int_Filter
+  """
+  ✨ Generated from Field `Section`.`pitch_count` of type `Int!`
+  """
+  pitch_count: Int_Filter
+  """
+  ✨ Generated from Field `Section`.`projectId_count` of type `Int!`
+  """
+  projectId_count: Int_Filter
+  """
+  ✨ Generated from Field `Section`.`type_count` of type `Int!`
+  """
+  type_count: Int_Filter
+  """
+  ✨ Generated from Field `Section`.`width_count` of type `Int!`
+  """
+  width_count: Int_Filter
+  """
+  ✨ Generated from Field `Section`.`depth_sum` of type `Float`
+  """
+  depth_sum: Float_Filter
+  """
+  ✨ Generated from Field `Section`.`height_sum` of type `Float`
+  """
+  height_sum: Float_Filter
+  """
+  ✨ Generated from Field `Section`.`length_sum` of type `Float`
+  """
+  length_sum: Float_Filter
+  """
+  ✨ Generated from Field `Section`.`pitch_sum` of type `Float`
+  """
+  pitch_sum: Float_Filter
+  """
+  ✨ Generated from Field `Section`.`width_sum` of type `Float`
+  """
+  width_sum: Float_Filter
+  """
+  ✨ Generated from Field `Section`.`depth_avg` of type `Float`
+  """
+  depth_avg: Float_Filter
+  """
+  ✨ Generated from Field `Section`.`height_avg` of type `Float`
+  """
+  height_avg: Float_Filter
+  """
+  ✨ Generated from Field `Section`.`length_avg` of type `Float`
+  """
+  length_avg: Float_Filter
+  """
+  ✨ Generated from Field `Section`.`pitch_avg` of type `Float`
+  """
+  pitch_avg: Float_Filter
+  """
+  ✨ Generated from Field `Section`.`width_avg` of type `Float`
+  """
+  width_avg: Float_Filter
+  """
+  ✨ Generated from Field `Section`.`depth_min` of type `Float`
+  """
+  depth_min: Float_Filter
+  """
+  ✨ Generated from Field `Section`.`height_min` of type `Float`
+  """
+  height_min: Float_Filter
+  """
+  ✨ Generated from Field `Section`.`length_min` of type `Float`
+  """
+  length_min: Float_Filter
+  """
+  ✨ Generated from Field `Section`.`pitch_min` of type `Float`
+  """
+  pitch_min: Float_Filter
+  """
+  ✨ Generated from Field `Section`.`width_min` of type `Float`
+  """
+  width_min: Float_Filter
+  """
+  ✨ Generated from Field `Section`.`depth_max` of type `Float`
+  """
+  depth_max: Float_Filter
+  """
+  ✨ Generated from Field `Section`.`height_max` of type `Float`
+  """
+  height_max: Float_Filter
+  """
+  ✨ Generated from Field `Section`.`length_max` of type `Float`
+  """
+  length_max: Float_Filter
+  """
+  ✨ Generated from Field `Section`.`pitch_max` of type `Float`
+  """
+  pitch_max: Float_Filter
+  """
+  ✨ Generated from Field `Section`.`width_max` of type `Float`
+  """
+  width_max: Float_Filter
+}
+"""
+✨ Generated key input type for table 'Section'. It represents the primary key fields used to uniquely identify a row in the table.
+"""
+input Section_Key {
+  """
+  ✨ Generated from Field `Section`.`id` of type `UUID!`
+  """
+  id: UUID
+  """
+  ✨ `_expr` server value variant of `id` (✨ Generated from Field `Section`.`id` of type `UUID!`)
+  """
+  id_expr: UUID_Expr
+}
+"""
+✨ Generated list filter input type for table 'Section'. This input applies filtering logic based on the count or existence of related objects that matches certain criteria.
+"""
+input Section_ListFilter {
+  """
+  The desired number of objects that match the condition (defaults to at least one).
+  """
+  count: Int_Filter = {gt:0}
+  """
+  Condition of the related objects to filter for.
+  """
+  exist: Section_Filter
+}
+"""
+✨ Generated order input type for table 'Section'. This input defines the sorting order of rows in query results based on one or more fields.
+"""
+input Section_Order {
+  """
+  ✨ Generated from Field `Section`.`id` of type `UUID!`
+  """
+  id: OrderDirection
+  """
+  ✨ Generated from Field `Section`.`projectId` of type `UUID!`
+  """
+  projectId: OrderDirection
+  """
+  ✨ Generated from Field `Section`.`project` of type `Project!`
+  """
+  project: Project_Order
+  """
+  ✨ Generated from Field `Section`.`depth` of type `Float!`
+  """
+  depth: OrderDirection
+  """
+  ✨ Generated from Field `Section`.`foamType` of type `String!`
+  """
+  foamType: OrderDirection
+  """
+  ✨ Generated from Field `Section`.`height` of type `Float!`
+  """
+  height: OrderDirection
+  """
+  ✨ Generated from Field `Section`.`isCorrugatedMetal` of type `Boolean!`
+  """
+  isCorrugatedMetal: OrderDirection
+  """
+  ✨ Generated from Field `Section`.`length` of type `Float!`
+  """
+  length: OrderDirection
+  """
+  ✨ Generated from Field `Section`.`name` of type `String!`
+  """
+  name: OrderDirection
+  """
+  ✨ Generated from Field `Section`.`pitch` of type `Float!`
+  """
+  pitch: OrderDirection
+  """
+  ✨ Generated from Field `Section`.`type` of type `String!`
+  """
+  type: OrderDirection
+  """
+  ✨ Generated from Field `Section`.`width` of type `Float!`
+  """
+  width: OrderDirection
+  """
+  ✨ Generated from Field `Section`.`_count` of type `Int!`
+  """
+  _count: OrderDirection
+  """
+  ✨ Generated from Field `Section`.`depth_count` of type `Int!`
+  """
+  depth_count: OrderDirection
+  """
+  ✨ Generated from Field `Section`.`foamType_count` of type `Int!`
+  """
+  foamType_count: OrderDirection
+  """
+  ✨ Generated from Field `Section`.`height_count` of type `Int!`
+  """
+  height_count: OrderDirection
+  """
+  ✨ Generated from Field `Section`.`id_count` of type `Int!`
+  """
+  id_count: OrderDirection
+  """
+  ✨ Generated from Field `Section`.`isCorrugatedMetal_count` of type `Int!`
+  """
+  isCorrugatedMetal_count: OrderDirection
+  """
+  ✨ Generated from Field `Section`.`length_count` of type `Int!`
+  """
+  length_count: OrderDirection
+  """
+  ✨ Generated from Field `Section`.`name_count` of type `Int!`
+  """
+  name_count: OrderDirection
+  """
+  ✨ Generated from Field `Section`.`pitch_count` of type `Int!`
+  """
+  pitch_count: OrderDirection
+  """
+  ✨ Generated from Field `Section`.`projectId_count` of type `Int!`
+  """
+  projectId_count: OrderDirection
+  """
+  ✨ Generated from Field `Section`.`type_count` of type `Int!`
+  """
+  type_count: OrderDirection
+  """
+  ✨ Generated from Field `Section`.`width_count` of type `Int!`
+  """
+  width_count: OrderDirection
+  """
+  ✨ Generated from Field `Section`.`depth_sum` of type `Float`
+  """
+  depth_sum: OrderDirection
+  """
+  ✨ Generated from Field `Section`.`height_sum` of type `Float`
+  """
+  height_sum: OrderDirection
+  """
+  ✨ Generated from Field `Section`.`length_sum` of type `Float`
+  """
+  length_sum: OrderDirection
+  """
+  ✨ Generated from Field `Section`.`pitch_sum` of type `Float`
+  """
+  pitch_sum: OrderDirection
+  """
+  ✨ Generated from Field `Section`.`width_sum` of type `Float`
+  """
+  width_sum: OrderDirection
+  """
+  ✨ Generated from Field `Section`.`depth_avg` of type `Float`
+  """
+  depth_avg: OrderDirection
+  """
+  ✨ Generated from Field `Section`.`height_avg` of type `Float`
+  """
+  height_avg: OrderDirection
+  """
+  ✨ Generated from Field `Section`.`length_avg` of type `Float`
+  """
+  length_avg: OrderDirection
+  """
+  ✨ Generated from Field `Section`.`pitch_avg` of type `Float`
+  """
+  pitch_avg: OrderDirection
+  """
+  ✨ Generated from Field `Section`.`width_avg` of type `Float`
+  """
+  width_avg: OrderDirection
+  """
+  ✨ Generated from Field `Section`.`depth_min` of type `Float`
+  """
+  depth_min: OrderDirection
+  """
+  ✨ Generated from Field `Section`.`height_min` of type `Float`
+  """
+  height_min: OrderDirection
+  """
+  ✨ Generated from Field `Section`.`length_min` of type `Float`
+  """
+  length_min: OrderDirection
+  """
+  ✨ Generated from Field `Section`.`pitch_min` of type `Float`
+  """
+  pitch_min: OrderDirection
+  """
+  ✨ Generated from Field `Section`.`width_min` of type `Float`
+  """
+  width_min: OrderDirection
+  """
+  ✨ Generated from Field `Section`.`depth_max` of type `Float`
+  """
+  depth_max: OrderDirection
+  """
+  ✨ Generated from Field `Section`.`height_max` of type `Float`
+  """
+  height_max: OrderDirection
+  """
+  ✨ Generated from Field `Section`.`length_max` of type `Float`
+  """
+  length_max: OrderDirection
+  """
+  ✨ Generated from Field `Section`.`pitch_max` of type `Float`
+  """
+  pitch_max: OrderDirection
+  """
+  ✨ Generated from Field `Section`.`width_max` of type `Float`
+  """
+  width_max: OrderDirection
+}
+"""
+✨ Generated data input type for table 'User'. It includes all necessary fields for creating or upserting rows into table.
+"""
+input User_Data {
+  """
+  ✨ Generated from Field `User`.`id` of type `UUID!`
+  """
+  id: UUID
+  """
+  ✨ `_expr` server value variant of `id` (✨ Generated from Field `User`.`id` of type `UUID!`)
+  """
+  id_expr: UUID_Expr
+  """
+  ✨ Generated from Field `User`.`displayName` of type `String`
+  """
+  displayName: String
+  """
+  ✨ `_expr` server value variant of `displayName` (✨ Generated from Field `User`.`displayName` of type `String`)
+  """
+  displayName_expr: String_Expr
+  """
+  ✨ Generated from Field `User`.`email` of type `String`
+  """
+  email: String
+  """
+  ✨ `_expr` server value variant of `email` (✨ Generated from Field `User`.`email` of type `String`)
+  """
+  email_expr: String_Expr
+  """
+  ✨ Generated from Field `User`.`uid` of type `String!`
+  """
+  uid: String
+  """
+  ✨ `_expr` server value variant of `uid` (✨ Generated from Field `User`.`uid` of type `String!`)
+  """
+  uid_expr: String_Expr
+}
+"""
+✨ Generated filter input type for table 'User'. This input allows filtering objects using various conditions. Use `_or`, `_and`, and `_not` to compose complex filters.
+"""
+input User_Filter {
+  """
+  Apply multiple filter conditions using `AND` logic.
+  """
+  _and: [User_Filter!]
+  """
+  Negate the result of the provided filter condition.
+  """
+  _not: User_Filter
+  """
+  Apply multiple filter conditions using `OR` logic.
+  """
+  _or: [User_Filter!]
+  """
+  ✨ Generated from Field `User`.`id` of type `UUID!`
+  """
+  id: UUID_Filter
+  """
+  ✨ Generated from Field `User`.`displayName` of type `String`
+  """
+  displayName: String_Filter
+  """
+  ✨ Generated from Field `User`.`email` of type `String`
+  """
+  email: String_Filter
+  """
+  ✨ Generated from Field `User`.`uid` of type `String!`
+  """
+  uid: String_Filter
+  """
+  ✨ Generated from Field `User`.`projects_on_user` of type `[Project!]!`
+  """
+  projects_on_user: Project_ListFilter
+}
+"""
+✨ Generated first-row input type for table 'User'. This input selects the first row matching the filter criteria, ordered according to the specified conditions.
+"""
+input User_FirstRow {
+  """
+  Order the result by the specified fields.
+  """
+  orderBy: [User_Order!]
+  """
+  Filters rows based on the specified conditions.
+  """
+  where: User_Filter
+}
+"""
+✨ Generated having input type for table 'User'. This input allows you to filter groups during aggregate queries using various conditions. Use `_or`, `_and`, and `_not` to compose complex filters.
+"""
+input User_Having {
+  """
+  Apply multiple Having conditions using `AND` logic.
+  """
+  _and: [User_Having!]
+  """
+  Whether to apply DISTINCT to the aggregate function.
+  """
+  _distinct: Boolean
+  """
+  Negate the result of the provided Having condition.
+  """
+  _not: User_Having
+  """
+  Apply multiple Having conditions using `OR` logic.
+  """
+  _or: [User_Having!]
+  """
+  ✨ Generated from Field `User`.`_count` of type `Int!`
+  """
+  _count: Int_Filter
+  """
+  ✨ Generated from Field `User`.`displayName_count` of type `Int!`
+  """
+  displayName_count: Int_Filter
+  """
+  ✨ Generated from Field `User`.`email_count` of type `Int!`
+  """
+  email_count: Int_Filter
+  """
+  ✨ Generated from Field `User`.`id_count` of type `Int!`
+  """
+  id_count: Int_Filter
+  """
+  ✨ Generated from Field `User`.`uid_count` of type `Int!`
+  """
+  uid_count: Int_Filter
+}
+"""
+✨ Generated key input type for table 'User'. It represents the primary key fields used to uniquely identify a row in the table.
+"""
+input User_Key {
+  """
+  ✨ Generated from Field `User`.`id` of type `UUID!`
+  """
+  id: UUID
+  """
+  ✨ `_expr` server value variant of `id` (✨ Generated from Field `User`.`id` of type `UUID!`)
+  """
+  id_expr: UUID_Expr
+}
+"""
+✨ Generated list filter input type for table 'User'. This input applies filtering logic based on the count or existence of related objects that matches certain criteria.
+"""
+input User_ListFilter {
+  """
+  The desired number of objects that match the condition (defaults to at least one).
+  """
+  count: Int_Filter = {gt:0}
+  """
+  Condition of the related objects to filter for.
+  """
+  exist: User_Filter
+}
+"""
+✨ Generated order input type for table 'User'. This input defines the sorting order of rows in query results based on one or more fields.
+"""
+input User_Order {
+  """
+  ✨ Generated from Field `User`.`id` of type `UUID!`
+  """
+  id: OrderDirection
+  """
+  ✨ Generated from Field `User`.`displayName` of type `String`
+  """
+  displayName: OrderDirection
+  """
+  ✨ Generated from Field `User`.`email` of type `String`
+  """
+  email: OrderDirection
+  """
+  ✨ Generated from Field `User`.`uid` of type `String!`
+  """
+  uid: OrderDirection
+  """
+  ✨ Generated from Field `User`.`_count` of type `Int!`
+  """
+  _count: OrderDirection
+  """
+  ✨ Generated from Field `User`.`displayName_count` of type `Int!`
+  """
+  displayName_count: OrderDirection
+  """
+  ✨ Generated from Field `User`.`email_count` of type `Int!`
+  """
+  email_count: OrderDirection
+  """
+  ✨ Generated from Field `User`.`id_count` of type `Int!`
+  """
+  id_count: OrderDirection
+  """
+  ✨ Generated from Field `User`.`uid_count` of type `Int!`
+  """
+  uid_count: OrderDirection
+}

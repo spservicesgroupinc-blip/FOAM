@@ -1,0 +1,27 @@
+mutation CreateUser($displayName: String, $email: String, $uid: String!) @auth(level: USER) {
+  user_insert(data: {displayName: $displayName, email: $email, uid: $uid})
+}
+
+query GetEstimate($id: UUID!) @auth(level: USER) {
+  estimate(id: $id) {
+    id
+    name
+    lastUpdated
+    sections_on_estimate {
+      id
+      name
+      length
+      width
+      height
+      depth
+    }
+  }
+}
+
+mutation UpdateSettings($id: UUID!, $openCellCostPerSet: Float!, $openCellYield: Float!, $closedCellCostPerSet: Float!, $closedCellYield: Float!, $currencySymbol: String!) @auth(level: USER) {
+  settings_update(id: $id, data: {openCellCostPerSet: $openCellCostPerSet, openCellYield: $openCellYield, closedCellCostPerSet: $closedCellCostPerSet, closedCellYield: $closedCellYield, currencySymbol: $currencySymbol})
+}
+
+mutation CreateSection($estimateId: UUID!, $name: String!, $length: Float!, $width: Float!, $height: Float, $depth: Float!, $type: String!, $foamType: String!, $isCorrugatedMetal: Boolean, $pitch: Int) @auth(level: USER) {
+  section_insert(data: {estimateId: $estimateId, name: $name, length: $length, width: $width, height: $height, depth: $depth, type: $type, foamType: $foamType, isCorrugatedMetal: $isCorrugatedMetal, pitch: $pitch})
+}
